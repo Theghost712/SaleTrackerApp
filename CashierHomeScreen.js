@@ -9,12 +9,16 @@ import {
 } from "react-native";
 import { useCart } from "./CartContext";
 
-export default function CashierHomeScreen({ navigation }) {
+export default function CashierHomeScreen({ navigation, route }) {
   const { cartItems } = useCart();
   const itemCount = cartItems.reduce(
     (sum, item) => sum + (item.quantity || 1),
     0,
   );
+
+  // Get user from route params
+  const user = route.params?.user || { fullName: "Cashier" };
+  const firstName = user.fullName ? user.fullName.split(" ")[0] : "Cashier";
 
   return (
     <ImageBackground
@@ -28,7 +32,7 @@ export default function CashierHomeScreen({ navigation }) {
         <View style={styles.container}>
           <View style={styles.header}>
             <Text style={styles.greeting}>Welcome back,</Text>
-            <Text style={styles.header}>Cashier</Text>
+            <Text style={styles.header}>{firstName}</Text>
           </View>
 
           <View style={styles.statsCard}>

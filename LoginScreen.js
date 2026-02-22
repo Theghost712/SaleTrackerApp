@@ -50,13 +50,16 @@ export default function AuthScreen({ navigation }) {
       return;
     }
 
-    // Determine user role and navigate
-    const targetScreen = data.email.toLowerCase().includes("admin")
-      ? "OwnerHome"
-      : "CashierHome";
+    // Determine user role from the user object and navigate with user data
+    const targetScreen =
+      existingUser.role === "admin" ? "OwnerHome" : "CashierHome";
 
     Alert.alert("Success", "Login Successful!", [
-      { text: "OK", onPress: () => navigation.navigate(targetScreen) },
+      {
+        text: "OK",
+        onPress: () =>
+          navigation.navigate(targetScreen, { user: existingUser }),
+      },
     ]);
   };
 

@@ -7,10 +7,14 @@ import {
   TouchableOpacity,
   SafeAreaView,
 } from "react-native";
-import { useCart } from "./CartContext"; // <-- ADD THIS IMPORT
+import { useCart } from "./CartContext";
 
-export default function SellerHomeScreen({ navigation }) {
-  const { transactions } = useCart(); // <-- GET TRANSACTIONS FROM CONTEXT
+export default function SellerHomeScreen({ navigation, route }) {
+  const { transactions } = useCart();
+
+  // Get user from route params
+  const user = route.params?.user || { fullName: "Admin" };
+  const firstName = user.fullName ? user.fullName.split(" ")[0] : "Admin";
 
   // Helper to get today's date in YYYY-MM-DD format
   const today = new Date().toISOString().split("T")[0];
@@ -48,7 +52,7 @@ export default function SellerHomeScreen({ navigation }) {
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
         <View style={styles.headerContainer}>
           <Text style={styles.greeting}>Welcome back,</Text>
-          <Text style={styles.header}>Admin</Text>
+          <Text style={styles.header}>{firstName}</Text>
           <Text style={styles.subHeader}>Here's your business overview</Text>
         </View>
 
@@ -194,7 +198,7 @@ export default function SellerHomeScreen({ navigation }) {
   );
 }
 
-// Styles remain exactly the same as before (no changes needed)
+// Styles remain exactly the same as before
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,

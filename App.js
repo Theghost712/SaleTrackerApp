@@ -43,7 +43,7 @@ export default function App() {
           <Stack.Screen
             name="CashierHome"
             component={CashierHomeScreen}
-            options={{ title: "POS Cashier" }}
+            options={{ title: "Cashier Dashboard" }}
           />
           <Stack.Screen
             name="Cart"
@@ -63,7 +63,7 @@ export default function App() {
           <Stack.Screen
             name="OwnerHome"
             component={OwnerHomeScreen}
-            options={{ title: "Business Owner" }}
+            options={{ title: "Business Owner Dashboard" }}
           />
           <Stack.Screen
             name="SalesManagement"

@@ -40,8 +40,9 @@ export default function ProductDetailsScreen({ route, navigation }) {
 
           <Text style={styles.descriptionTitle}>Description</Text>
           <Text style={styles.description}>
-            This is a high-quality {product.name}. It features state-of-the-art
-            technology and is built to last. Perfect for your daily needs.
+            This is a high-quality {product.name}. Buy it now for just{" "}
+            {product.price}! It belongs to the {product.category || "General"}{" "}
+            category and is perfect for your needs.
           </Text>
 
           {!isAdmin && (

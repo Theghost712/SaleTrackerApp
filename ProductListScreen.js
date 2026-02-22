@@ -5,7 +5,7 @@ import {
   FlatList,
   StyleSheet,
   TouchableOpacity,
-  Image,
+  Image, // Re-import Image
   TextInput,
   Alert,
   SafeAreaView,
@@ -56,20 +56,13 @@ export default function ProductListScreen({ navigation, route }) {
       }
       activeOpacity={0.7}
     >
-      {/* Fixed: Check if image exists and is valid */}
-      {item.image && item.image.trim() !== "" ? (
+      {/* Conditionally render image only if a valid URL exists */}
+      {item.image && item.image.trim() !== "" && (
         <Image
           source={{ uri: item.image }}
           style={styles.productImage}
           resizeMode="cover"
-          onError={(e) => console.log("Image failed to load:", item.name)}
         />
-      ) : (
-        <View style={[styles.productImage, styles.placeholderImage]}>
-          <Text style={styles.placeholderText}>
-            {item.name.charAt(0).toUpperCase()}
-          </Text>
-        </View>
       )}
 
       <View style={styles.itemInfo}>
@@ -79,6 +72,7 @@ export default function ProductListScreen({ navigation, route }) {
           Tsh {parseInt(item.price).toLocaleString()}
         </Text>
       </View>
+
       {isAdmin ? (
         <TouchableOpacity
           style={styles.deleteButton}
@@ -277,17 +271,6 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     marginRight: 16,
     backgroundColor: "#F8F9FA",
-  },
-  // New styles for placeholder image
-  placeholderImage: {
-    backgroundColor: "#E5E7EB",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  placeholderText: {
-    fontSize: 32,
-    fontWeight: "600",
-    color: "#9CA3AF",
   },
   itemInfo: {
     flex: 1,

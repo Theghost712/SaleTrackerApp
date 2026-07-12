@@ -7,7 +7,9 @@
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "web": "expo start --web"
+    "web": "expo start --web",
+    "deploy": "npx expo export -p web && wrangler deploy",
+    "preview": "npx expo export -p web && wrangler dev"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
@@ -26,5 +28,8 @@
     "react-native-web": "^0.21.0",
     "zod": "^4.3.6"
   },
-  "private": true
+  "private": true,
+  "devDependencies": {
+    "wrangler": "^4.110.0"
+  }
 }
